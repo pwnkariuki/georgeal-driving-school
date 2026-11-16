@@ -1,6 +1,7 @@
 import { Car, Phone, WhatsappLogo, MapPin, FacebookLogo, InstagramLogo, YoutubeLogo, ShieldCheck, Clock, CaretRight, FileText, Heart } from "@phosphor-icons/react";
-import { NAV_ITEMS, DRIVING_COURSES, COMPUTER_COURSES, BRANCHES, CONTACT, WHATSAPP_LINK, telLink } from "../data/sitemapData";
+import { DRIVING_COURSES, COMPUTER_COURSES, BRANCHES, CONTACT, WHATSAPP_LINK, telLink } from "../data/sitemapData";
 import type { PageKey } from "../types";
+import { PAGE_PATHS } from "../lib/seo";
 
 interface Props {
   onNavigate: (page: PageKey) => void;
@@ -51,13 +52,17 @@ export default function Footer({ onNavigate, onNavigateBranch, viewMode, onToggl
             <ul className="mt-3 space-y-2">
               {DRIVING_COURSES.slice(0, 4).map((c) => (
                 <li key={c.id}>
-                  <button
-                    onClick={() => onNavigate("driving-courses")}
+                  <a
+                    href={PAGE_PATHS["driving-courses"]}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("driving-courses");
+                    }}
                     className="group flex items-center gap-1 text-left text-[12px] text-white/70 transition hover:text-white"
                   >
                     {c.category}: {c.title}
                     <CaretRight size={11} weight="bold" className="shrink-0 -translate-x-1 text-[#FF793F] opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -69,13 +74,17 @@ export default function Footer({ onNavigate, onNavigateBranch, viewMode, onToggl
             <ul className="mt-3 space-y-2">
               {COMPUTER_COURSES.slice(0, 4).map((c) => (
                 <li key={c.id}>
-                  <button
-                    onClick={() => onNavigate("computer-courses")}
+                  <a
+                    href={PAGE_PATHS["computer-courses"]}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate("computer-courses");
+                    }}
                     className="group flex items-center gap-1 text-left text-[12px] text-white/70 transition hover:text-white"
                   >
                     {c.title}
                     <CaretRight size={11} weight="bold" className="shrink-0 -translate-x-1 text-[#FF793F] opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -89,13 +98,17 @@ export default function Footer({ onNavigate, onNavigateBranch, viewMode, onToggl
                 <li key={b.id} className="flex items-start gap-2 text-[12px] text-white/70">
                   <MapPin size={13} className="mt-0.5 shrink-0 text-[#FF793F]" />
                   <div>
-                    <button
-                      onClick={() => onNavigateBranch?.(b.id)}
+                    <a
+                      href={PAGE_PATHS.branches}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigateBranch?.(b.id);
+                      }}
                       className="group inline-flex items-center gap-1 text-left font-semibold text-white/90 transition hover:text-[#FF793F]"
                     >
                       {b.name}
                       <CaretRight size={10} weight="bold" className="shrink-0 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
-                    </button>
+                    </a>
                     <a href={telLink(b.phone)} className="block hover:text-[#25D366]">{b.phone}</a>
                   </div>
                 </li>
@@ -135,19 +148,27 @@ export default function Footer({ onNavigate, onNavigateBranch, viewMode, onToggl
             >
               {viewMode === "sitemap" ? "Back to Live Site" : "Interactive Sitemap"}
             </button>
-            <button
-              onClick={() => onNavigate("pledge")}
+            <a
+              href={PAGE_PATHS.pledge}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("pledge");
+              }}
               className="group inline-flex items-center gap-1 transition hover:text-white"
             >
               <Heart size={12} weight="fill" className="text-[#FF793F]" /> Road Safety Pledge
-            </button>
+            </a>
             <span className="text-white/20">|</span>
-            <button
-              onClick={() => onNavigate("terms")}
+            <a
+              href={PAGE_PATHS.terms}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("terms");
+              }}
               className="group inline-flex items-center gap-1 transition hover:text-white"
             >
               <FileText size={12} weight="fill" className="text-[#FF793F]" /> Terms &amp; Conditions
-            </button>
+            </a>
           </div>
         </div>
       </div>

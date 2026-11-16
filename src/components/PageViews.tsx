@@ -1,15 +1,14 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Car, Monitor, Phone, WhatsappLogo, ShieldCheck, MapPin, Clock,
-  Star, CheckCircle, ArrowRight, Users, GraduationCap, CreditCard,
-  Envelope, CaretDown,
+  WhatsappLogo, ShieldCheck, Clock,
+  Star, ArrowRight, CreditCard,
 } from "@phosphor-icons/react";
 import {
-  DRIVING_COURSES, COMPUTER_COURSES, BRANCHES, TESTIMONIALS,
-  CONTACT, WHATSAPP_LINK, whatsAppLink, telLink,
+  DRIVING_COURSES, TESTIMONIALS,
+  whatsAppLink,
 } from "../data/sitemapData";
 import type { PageKey } from "../types";
+import { PAGE_PATHS } from "../lib/seo";
 import HomeHero from "./HomeHero";
 import TrustBar from "./TrustBar";
 import WhyChooseUs from "./WhyChooseUs";
@@ -87,9 +86,16 @@ function HomePage({ onNavigate }: { onNavigate: (p: PageKey) => void }) {
             </div>
           ))}
         </div>
-        <button onClick={() => onNavigate("driving-courses")} className="mt-4 flex items-center gap-1 text-[13px] font-bold text-[#0A3D62] hover:underline">
+        <a
+          href={PAGE_PATHS["driving-courses"]}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate("driving-courses");
+          }}
+          className="mt-4 inline-flex items-center gap-1 text-[13px] font-bold text-[#0A3D62] hover:underline"
+        >
           View all courses <ArrowRight size={14} />
-        </button>
+        </a>
       </section>
 
       {/* 4. Why Choose Georgeal */}

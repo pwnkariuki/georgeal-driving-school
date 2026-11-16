@@ -1,27 +1,18 @@
-# React + Vite + shadcn/ui Starter Template
+# Georgeal Driving School Website
 
-A modern React starter template built with Vite, TypeScript, Tailwind CSS, and shadcn/ui components.
+The official website for Georgeal Driving School, an NTSA-accredited driving and computer school based in Nairobi, Kenya. Built with React, TypeScript, Vite, Tailwind CSS 4, and shadcn/ui-style components.
 
-## 🚀 Features
+## Features
 
-- ⚡️ **Vite** - Fast build tool and development server
-- ⚛️ **React 18** - Latest React with hooks support
-- 🎯 **TypeScript** - Type safety and better developer experience
-- 🎨 **Tailwind CSS** - Utility-first CSS framework
-- 🧩 **shadcn/ui** - Beautifully designed components built with Radix UI
-- 📦 **Path Mapping** - Clean imports with `@/` prefix
+- Pages: Home, About, Driving Courses, Computer Courses, Branches, Contact, Terms, Road Safety Pledge
+- Interactive in-app sitemap visualizer (site-owner tool, not a public page)
+- WhatsApp enquiry links, per-branch phone contacts and map queries
+- Client-side routing with real URLs (`/driving-courses`, `/branches`, ...) and per-page SEO (titles, meta descriptions, canonical URLs, Open Graph tags)
+- Structured data (schema.org `DrivingSchool` JSON-LD) for rich search results
+- `robots.txt` and `sitemap.xml` for search engine crawling
+- Responsive UI with mobile drawer navigation and reduced-motion-aware animations
 
-## 📦 Included shadcn/ui Components
-
-- Button
-- Card
-- Input
-- Label
-- Badge
-- Dialog
-- And more...
-
-## 🛠️ Getting Started
+## Getting Started
 
 1. **Install dependencies**
 
@@ -42,79 +33,47 @@ A modern React starter template built with Vite, TypeScript, Tailwind CSS, and s
    ```
 
 4. **Preview production build**
+
    ```bash
    npm run preview
    ```
 
-## 📁 Project Structure
+## Scripts
+
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Start the dev server on port 3000 |
+| `npm run build` | Type-check and build for production |
+| `npm run typecheck` | TypeScript only (`tsc --noEmit`) |
+| `npm run lint` | ESLint across the project |
+| `npm run preview` | Serve the production build locally |
+
+## Project Structure
 
 ```
 src/
-├── components/
-│   └── ui/              # shadcn/ui components
+├── components/          # Page and UI components
+│   ├── ui/              # shadcn/ui primitives (vendored)
+│   └── animata/         # Vendored animation components
+├── data/
+│   ├── sitemapData.ts   # Primary content: nav, courses, branches, FAQs, contact
+│   ├── schoolData.ts    # Legacy draft data (superseded by sitemapData)
+│   ├── schoolImages.ts  # Hero/course imagery URLs
+│   └── coursesData.ts   # Driving FAQ data
 ├── lib/
+│   ├── seo.ts           # Canonical URLs, page paths, per-page meta
 │   └── utils.ts         # Utility functions
-├── App.tsx              # Main application component
+├── App.tsx              # Page routing shell
 ├── index.css            # Global styles with Tailwind
-└── main.tsx             # Application entry point
+└── main.tsx             # Entry point
+public/
+├── robots.txt           # Crawler rules
+├── sitemap.xml          # Page sitemap
+└── 404.html             # GitHub Pages SPA fallback
 ```
 
-## 🎨 Customization
+## SEO Notes
 
-### Adding New shadcn/ui Components
-
-This template is pre-configured with shadcn/ui. You can add more components by creating them in the `src/components/ui/` directory.
-
-### Tailwind Configuration
-
-The Tailwind configuration is set up with shadcn/ui color variables. You can customize colors and other design tokens in:
-
-- `tailwind.config.js` - Tailwind configuration
-- `src/index.css` - CSS custom properties for themes
-
-### TypeScript Configuration
-
-Path mapping is configured for clean imports:
-
-```typescript
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-```
-
-## 🌗 Dark Mode
-
-The template includes dark mode support through Tailwind's `dark:` classes and CSS custom properties.
-
-## 📚 Learn More
-
-- [Vite Documentation](https://vitejs.dev/)
-- [React Documentation](https://react.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [shadcn/ui](https://ui.shadcn.com/)
-- [Radix UI](https://www.radix-ui.com/)
-
-## 🤝 Contributing
-
-Feel free to submit issues and enhancement requests!
-
-**⚡ Powered by [Dala](https://dala.gebeya.com)** - The AI-powered web development platform that helps you build full-stack applications faster.
-
----
-
-## 🤖 What is Dala?
-
-**[Gebeya Dala](https://dala.gebeya.com)** is an intelligent web development platform that accelerates your React development workflow. Build, preview, and deploy web applications, and instant development environments.
-
-🔗 **Try Dala:** [dala.gebeya.com](https://dala.gebeya.com)
-
-### Why Use Dala?
-
-- **AI-Powered Development** - Get intelligent code suggestions and automated component generation
-- **Instant Preview** - See your changes live in real-time sandbox environments
-- **Zero Setup** - No local environment configuration needed
-- **Collaborative** - Build and share projects with your team
-- **Deployment Ready** - One-click deployment to production
-
----
-
-Built with ❤️ by the Dala team to help developers build faster and smarter.
+- The canonical domain is defined once in `src/lib/seo.ts` (`SITE_URL`) and mirrored in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
+- Every page syncs `<title>`, meta description, canonical, and Open Graph tags on navigation.
+- If you deploy to a host without SPA fallback (e.g. GitHub Pages without the 404.html trick), deep links will 404 — hosts like Vercel/Netlify handle this automatically.

@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import CustomLoader from "./components/CustomLoader";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import type { PageKey } from "./types";
+import { PAGE_PATHS, resolvePageFromLocation, setPageSeo } from "./lib/seo";
 
 const LOADER_LABELS: Record<PageKey, string> = {
   home: "Welcome",
@@ -21,15 +22,30 @@ const LOADER_LABELS: Record<PageKey, string> = {
 };
 
 export default function App() {
-  const [page, setPage] = useState<PageKey>("home");
+  const [page, setPage] = useState<PageKey>(() => resolvePageFromLocation());
   const [viewMode, setViewMode] = useState<"site" | "sitemap">("site");
   const [branchId, setBranchId] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(true);
+
+  // Keep title/meta/canonical in sync with the active page (SEO + shareability).
+  useEffect(() => {
+    setPageSeo(page);
+  }, [page]);
+
+  // Support browser back/forward buttons.
+  useEffect(() => {
+    const onPopState = () => setPage(resolvePageFromLocation());
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   const navigate = (p: PageKey, branch?: string) => {
     if (branch) setBranchId(branch);
     else if (p !== "branches") setBranchId(undefined);
     setPage(p);
+    window.history.pushState({}, "", PAGE_PATHS[p]);
+    setPageSeo(p);
+    window.scrollTo({ top: 0 });
   };
 
   const navigateBranch = (id: string) => {

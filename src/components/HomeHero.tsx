@@ -4,6 +4,7 @@ import { WhatsappLogo, ShieldCheck, ArrowRight, MapPin, CarProfile } from "@phos
 import { WHATSAPP_LINK } from "../data/sitemapData";
 import { IMAGES } from "../data/schoolImages";
 import type { PageKey } from "../types";
+import { PAGE_PATHS } from "../lib/seo";
 
 interface Props {
   onNavigate: (p: PageKey) => void;
@@ -48,7 +49,8 @@ export default function HomeHero({ onNavigate }: Props) {
           exit={{ opacity: 0 }}
           transition={{ duration: 1.2, ease: "easeInOut" }}
           className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
-          loading="lazy"
+          loading={slide === 0 ? "eager" : "lazy"}
+          fetchPriority={slide === 0 ? "high" : "auto"}
         />
       </AnimatePresence>
 
@@ -135,12 +137,16 @@ export default function HomeHero({ onNavigate }: Props) {
               <WhatsappLogo size={18} weight="fill" />
               Chat on WhatsApp
             </a>
-            <button
-              onClick={() => onNavigate("driving-courses")}
+            <a
+              href={PAGE_PATHS["driving-courses"]}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("driving-courses");
+              }}
               className="flex items-center gap-2 rounded-xl border-2 border-white/30 px-5 py-3.5 text-[14px] font-bold text-white backdrop-blur-sm transition hover:bg-white/10 active:scale-[0.97]"
             >
               View Courses <ArrowRight size={16} />
-            </button>
+            </a>
           </motion.div>
 
           {/* Location hint */}

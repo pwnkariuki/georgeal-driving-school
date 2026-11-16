@@ -6,6 +6,7 @@ import {
 } from "@phosphor-icons/react";
 import { NAV_ITEMS, CONTACT, WHATSAPP_LINK, telLink } from "../data/sitemapData";
 import type { PageKey } from "../types";
+import { PAGE_PATHS } from "../lib/seo";
 
 const ICON_MAP: Record<string, React.FC<{ size?: number; weight?: "fill" | "bold" | "regular"; className?: string }>> = {
   House, Car, Monitor, Buildings, Info, Star, Envelope,
@@ -49,7 +50,15 @@ export default function HeaderNav({ active, onNavigate }: Props) {
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between px-4 py-3 sm:px-6">
           {/* Brand */}
-          <button onClick={() => onNavigate("home")} className="flex items-center gap-2">
+          <a
+            href={PAGE_PATHS.home}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("home");
+            }}
+            aria-label="Georgeal Driving School - Home"
+            className="flex items-center gap-2"
+          >
             <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#0A3D62]">
               <Car size={18} weight="fill" className="text-white" />
             </div>
@@ -57,14 +66,19 @@ export default function HeaderNav({ active, onNavigate }: Props) {
               <p className="text-[14px] font-black leading-none text-[#0A3D62]">Georgeal</p>
               <p className="text-[10px] font-semibold leading-tight text-[#FF793F]">Driving School</p>
             </div>
-          </button>
+          </a>
 
           {/* Desktop Nav */}
           <nav className="hidden items-center gap-0.5 xl:gap-1 lg:flex">
             {NAV_ITEMS.map((item) => (
-              <button
+              <a
                 key={item.key}
-                onClick={() => onNavigate(item.key)}
+                href={PAGE_PATHS[item.key]}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.key);
+                }}
+                aria-current={active === item.key ? "page" : undefined}
                 className={`flex items-center whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-semibold transition ${
                   active === item.key
                     ? "bg-[#0A3D62]/8 text-[#0A3D62]"
@@ -77,7 +91,7 @@ export default function HeaderNav({ active, onNavigate }: Props) {
                     {item.badge}
                   </span>
                 )}
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -142,9 +156,15 @@ export default function HeaderNav({ active, onNavigate }: Props) {
                 {NAV_ITEMS.map((item) => {
                   const IconComp = ICON_MAP[item.icon];
                   return (
-                    <button
+                    <a
                       key={item.key}
-                      onClick={() => { onNavigate(item.key); setDrawerOpen(false); }}
+                      href={PAGE_PATHS[item.key]}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(item.key);
+                        setDrawerOpen(false);
+                      }}
+                      aria-current={active === item.key ? "page" : undefined}
                       className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold transition ${
                         active === item.key
                           ? "bg-[#0A3D62] text-white"
@@ -156,7 +176,7 @@ export default function HeaderNav({ active, onNavigate }: Props) {
                       {item.badge && (
                         <span className="ml-auto rounded-full bg-[#FF793F] px-2 py-0.5 text-[10px] font-bold text-white">{item.badge}</span>
                       )}
-                    </button>
+                    </a>
                   );
                 })}
               </div>
